@@ -13,7 +13,9 @@ RUN npm run build -w server
 
 FROM base AS runtime
 ENV NODE_ENV=production
-RUN npm ci -w server --omit=dev && npm cache clean --force
+# --ignore-scripts: skip the root "prepare" (husky git hooks, a dev-only tool);
+# server runtime deps are pure JS and need no install scripts
+RUN npm ci -w server --omit=dev --ignore-scripts && npm cache clean --force
 COPY --from=build /app/server/dist server/dist
 COPY server/drizzle server/drizzle
 WORKDIR /app/server
