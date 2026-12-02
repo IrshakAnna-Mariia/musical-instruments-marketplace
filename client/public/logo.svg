@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="logo-title">
+  <title id="logo-title">Musical Instruments Marketplace</title>
+  <!-- Two colours only: black #111 and white -->
+  <defs>
+    <!-- Fingerboard: tapers from the scroll down onto the body -->
+    <path id="board" d="M29.2 10h5.6l1.8 36h-9.2Z" />
+    <clipPath id="board-clip"><use href="#board" /></clipPath>
+  </defs>
+
+  <!-- Whole violin tilted 45° around the centre -->
+  <g transform="rotate(45 32 32)">
+
+  <!-- Violin body: upper bout, C-bout waist, lower bout -->
+  <path
+    d="M32 21.5C38.5 21.5 44 24 44 30c0 4-5 5-6 9s8.5 5 8.5 12c0 7-7 10.5-14.5 10.5S17.5 58 17.5 51c0-7 9.5-8 8.5-12s-6-5-6-9c0-6 5.5-8.5 12-8.5Z"
+    fill="#111"
+  />
+
+  <!-- f-holes -->
+  <g fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round">
+    <path d="M23.4 43.2c-1.2 0-1.2 1.5 0 1.5 1.3 1.8 1.3 5.2 0 7 1.2 0 1.2 1.5 0 1.5" />
+    <path d="M40.6 43.2c1.2 0 1.2 1.5 0 1.5-1.3 1.8-1.3 5.2 0 7-1.2 0-1.2 1.5 0 1.5" />
+  </g>
+
+  <!-- Tailpiece -->
+  <path d="M30.4 50h3.2l0.9 8.5h-5Z" fill="#fff" />
+
+  <!-- Pegs -->
+  <g fill="#111">
+    <ellipse cx="27.4" cy="7.6" rx="2" ry="1.1" />
+    <ellipse cx="36.6" cy="7.6" rx="2" ry="1.1" />
+    <ellipse cx="27.6" cy="10.6" rx="2" ry="1.1" />
+    <ellipse cx="36.4" cy="10.6" rx="2" ry="1.1" />
+  </g>
+
+  <!-- Scroll -->
+  <circle cx="32" cy="4.6" r="3.4" fill="#111" />
+  <path
+    d="M32 4.6m-1.6 0a1.6 1.6 0 1 0 3.2 0a1 1 0 1 0-2 0"
+    fill="none"
+    stroke="#fff"
+    stroke-width="0.7"
+    stroke-linecap="round"
+  />
+
+  <!-- Fingerboard as a piano keyboard (instead of strings) -->
+  <use href="#board" fill="#fff" />
+  <g clip-path="url(#board-clip)">
+    <!-- White-key dividers: C D E F G A B C D E from the top -->
+    <path
+      d="M26 13.6h12M26 17.2h12M26 20.8h12M26 24.4h12M26 28h12M26 31.6h12M26 35.2h12M26 38.8h12M26 42.4h12"
+      stroke="#111"
+      stroke-width="0.5"
+    />
+    <!-- Black keys: C# D#  F# G# A#  C# D# -->
+    <g fill="#111">
+      <rect x="26" y="12.5" width="6.8" height="2.2" rx="0.4" />
+      <rect x="26" y="16.1" width="6.8" height="2.2" rx="0.4" />
+      <rect x="26" y="23.3" width="6.8" height="2.2" rx="0.4" />
+      <rect x="26" y="26.9" width="6.8" height="2.2" rx="0.4" />
+      <rect x="26" y="30.5" width="6.8" height="2.2" rx="0.4" />
+      <rect x="26" y="37.7" width="6.8" height="2.2" rx="0.4" />
+      <rect x="26" y="41.3" width="6.8" height="2.2" rx="0.4" />
+    </g>
+  </g>
+  <use href="#board" fill="none" stroke="#111" stroke-width="0.9" stroke-linejoin="round" />
+  </g>
+</svg>
