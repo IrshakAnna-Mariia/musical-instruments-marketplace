@@ -2,11 +2,11 @@
 
 Monorepo (npm workspaces) with a separate **server** and **client**, runnable together with one command and deployable independently.
 
-| Part     | Stack                                                                          |
-| -------- | ------------------------------------------------------------------------------ |
-| `server` | Node.js, Express 5, TypeScript, PostgreSQL, Drizzle ORM, Zod, Vitest/Supertest |
-| `client` | React 19, TypeScript, Vite, Tailwind CSS v4, Vitest/Testing Library            |
-| Tooling  | ESLint (flat config), Prettier, GitHub Actions CI/CD, Docker                   |
+| Part     | Stack                                                                                              |
+| -------- | -------------------------------------------------------------------------------------------------- |
+| `server` | Node.js, Express 5, TypeScript, PostgreSQL, Drizzle ORM, Zod, Vitest/Supertest                     |
+| `client` | React 19, TypeScript, Vite, Tailwind CSS v4, Redux Toolkit + RTK Query, Vitest/Testing Library/MSW |
+| Tooling  | ESLint (flat config), Prettier, GitHub Actions CI/CD, Docker                                       |
 
 ```
 .
@@ -60,6 +60,23 @@ Run a script in one app only with `-w`, e.g. `npm run test:watch -w client`.
 3. `npm run db:migrate`
 
 CI fails if the schema and the committed migrations are out of sync.
+
+## Client state & API (Redux Toolkit)
+
+```
+client/src/
+├── app/store.ts        configureStore + makeStore() factory; RootState / AppDispatch types
+├── app/hooks.ts        typed useAppDispatch / useAppSelector — use these, not the plain hooks
+├── services/api.ts     the single RTK Query `api` (base URL, tag types)
+└── features/<feature>/
+    ├── <feature>Api.ts     endpoints via api.injectEndpoints(...) → generated hooks
+    ├── <feature>Slice.ts   createSlice for client-only state
+    └── *.test.tsx          tests with renderWithProviders + MSW handlers
+```
+
+- **Server data** (anything from `/api`) goes through **RTK Query** — don't copy it into slices.
+- **Client-only state** (filters, UI, cart draft…) goes in **slices**, added to `combineSlices(...)` in `app/store.ts`.
+- **Tests** render with `renderWithProviders` (`src/test/render.tsx`), which creates a fresh store per test; API calls are mocked with MSW (`src/test/server.ts`, override per test with `server.use(...)`).
 
 ## Git conventions
 

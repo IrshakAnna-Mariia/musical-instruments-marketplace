@@ -1,5 +1,3 @@
-import { apiGet } from './client';
-
 export interface Instrument {
   id: number;
   name: string;
@@ -8,6 +6,3 @@ export interface Instrument {
   priceCents: number;
   createdAt: string;
 }
-
-export const fetchInstruments = (signal?: AbortSignal) =>
-  apiGet<Instrument[]>('/instruments', { signal });
